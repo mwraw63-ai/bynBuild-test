@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #010E11;
+  --bg-secondary: #031A20;
+  --bg-petrol: #06313A;
+  --surface-teal: #0A2930;
+  --accent-turquoise: #16A6B5;
+  --highlight-cyan: #35C7D0;
+  --text-primary: #F3F7F7;
+  --text-secondary: #A8BEC1;
+  --text-muted: #71888C;
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-strong: rgba(255, 255, 255, 0.22);
+  --color-success: #39C99A;
+  --color-warning: #F2B85B;
+  --color-error: #F16F75;
+  --font-display: "Cairo", "Tajawal", system-ui, sans-serif;
+  --font-body: "Tajawal", "Cairo", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    font-family: var(--font-body);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Font scale classes controlled by user settings */
+html[data-font-scale="sm"] {
+  font-size: 14px;
+}
+html[data-font-scale="md"] {
+  font-size: 16px;
+}
+html[data-font-scale="lg"] {
+  font-size: 18px;
+}
+
+/* Reduced motion support */
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Ambient Deep Petrol Canvas matching the reference aesthetic */
+.ambient-canvas {
+  background:
+    radial-gradient(62% 55% at 8% 12%, rgba(22, 166, 181, 0.22) 0%, rgba(6, 49, 58, 0.14) 40%, transparent 75%),
+    radial-gradient(50% 45% at 88% 85%, rgba(53, 199, 208, 0.09) 0%, transparent 70%),
+    linear-gradient(155deg, #010E11 0%, #031A20 48%, #021216 100%);
+}
+
+/* Frosted Glass Card */
+.glass-surface {
+  background: linear-gradient(150deg, rgba(10, 41, 48, 0.72) 0%, rgba(3, 26, 32, 0.84) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-surface-subtle {
+  background: rgba(10, 41, 48, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Reference-accurate Bottom Capsule Navigation */
+.glass-capsule-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(22, 65, 75, 0.48) 0%,
+    rgba(8, 34, 41, 0.68) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.24),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.07),
+    0 16px 36px -8px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #010E11;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 190, 193, 0.22);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(53, 199, 208, 0.4);
+}
